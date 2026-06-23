@@ -26,6 +26,11 @@
         "type" : "header"
       },
       {
+        "name": "signVariable",
+        "label": "@@digital.signature.signVar@@",
+        "type": "textfield"
+      },
+      {
         "name": "stampType",
         "label": "@@digital.signature.stampType@@",
         "type": "radio",

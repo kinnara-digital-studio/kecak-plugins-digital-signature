@@ -67,6 +67,11 @@
         "name": "tsaPassword",
         "label": "@@digital.signature.tsaPassword@@",
         "type": "password"
+      },
+      {
+        "name": "signVariable",
+        "label": "@@digital.signature.signVar@@",
+        "type": "textfield"
       }
     ]
   }

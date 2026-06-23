@@ -6,6 +6,7 @@ import java.util.Collection;
 import com.kinnara.kecakplugins.digitalsignature.binder.DigitalSignElementBinder;
 import com.kinnara.kecakplugins.digitalsignature.binder.RootCertificateStoreBinder;
 import com.kinnara.kecakplugins.digitalsignature.element.FileUpload;
+import com.kinnara.kecakplugins.digitalsignature.element.PdfMerge;
 import com.kinnara.kecakplugins.digitalsignature.element.PdfViewerElement;
 import com.kinnara.kecakplugins.digitalsignature.menu.DigitalSignatureVerifyMenu;
 import com.kinnara.kecakplugins.digitalsignature.tool.OtpGeneratorTool;
@@ -36,6 +37,7 @@ public class Activator implements BundleActivator {
         registrationList.add(context.registerService(OtpValidator.class.getName(), new OtpValidator(), null));
         registrationList.add(context.registerService(DigitalSignatureVerifyMenu.class.getName(), new DigitalSignatureVerifyMenu(), null));
         registrationList.add(context.registerService(OtpGeneratorTool.class.getName(), new OtpGeneratorTool(), null));
+        registrationList.add(context.registerService(PdfMerge.class.getName(), new PdfMerge(), null));
     }
 
     public void stop(BundleContext context) {

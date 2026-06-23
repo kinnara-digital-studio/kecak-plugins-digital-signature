@@ -55,15 +55,34 @@ public class FileUpload extends org.joget.apps.form.lib.FileUpload implements PK
                 URL fileUrl = ResourceUtils.getURL(PATH_FORMUPLOADS + form.getPropertyString(FormUtil.PROPERTY_ID) + "/" + form.getPrimaryKeyValue(formData) + "/" + pdfFilePath);
                 pdfFile = ResourceUtils.getFile(fileUrl.getPath());
             }
-            boolean signed = isSigned(pdfFile, userFullname);
-            boolean override = overrideSignature();
 
+            //cek if variable sign is not empty
             boolean toSign = false;
-            if (!signed) {
-                toSign = true;
-            } else if (override) {
-                toSign = true;
-                eraseSignature(pdfFile, pdfFile, userFullname);
+
+            boolean isApprove = true;
+            String signVar = getSignVar();
+            if(!signVar.isEmpty()){
+                String approvalValue = "";
+                Form form = FormUtil.findRootForm(this);
+                Element approvalElement = FormUtil.findElement(signVar, form, formData);
+                if (approvalElement != null) {
+                    // Pass the actual Element object instead of a String ID
+                    approvalValue = FormUtil.getElementPropertyValue(approvalElement, formData);
+                }
+                if (!"approve".equalsIgnoreCase(approvalValue)) {
+                    isApprove = false;
+                }
+            }
+
+            if(isApprove) {
+                boolean signed = isSigned(pdfFile, userFullname);
+
+                if (!signed) {
+                    toSign = true;
+                } else if (overrideSignature()) {
+                    toSign = true;
+                    eraseSignature(pdfFile, pdfFile, userFullname);
+                }
             }
 
             if (toSign) {
@@ -141,6 +160,10 @@ public class FileUpload extends org.joget.apps.form.lib.FileUpload implements PK
 
     protected String getLocality() {
         return getPropertyString("locality");
+    }
+
+    protected String getSignVar() {
+        return getPropertyString("signVar");
     }
 
     protected String getOrganizationalUnit() {

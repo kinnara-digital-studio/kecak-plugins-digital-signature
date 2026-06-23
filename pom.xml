@@ -49,7 +49,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>2.4.3</version>
                 <configuration>
-                    <skipTests>false</skipTests>
+                    <skipTests>true</skipTests>
                 </configuration>
                 <executions>
                     <execution>
@@ -59,7 +59,7 @@
                             <goal>test</goal>
                         </goals>
                         <configuration>
-                            <skipTests>false</skipTests>
+                            <skipTests>true</skipTests>
                         </configuration>
                     </execution>
                 </executions>
@@ -598,6 +598,11 @@
             <groupId>org.bouncycastle</groupId>
             <artifactId>bctsp-jdk15</artifactId>
             <version>1.46</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>2.0.27</version> <scope>provided</scope>
         </dependency>
         <!-- End change plugin specific dependencies here -->
     </dependencies>

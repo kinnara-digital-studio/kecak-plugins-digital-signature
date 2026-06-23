@@ -84,11 +84,16 @@ public class PdfViewerElement extends Element implements FormBuilderPaletteEleme
     }
 
     protected boolean isSignature() {
+
         return "signature".equalsIgnoreCase(getPropertyString("stampType"));
     }
 
     protected boolean isQrCode() {
         return "qrCode".equalsIgnoreCase(getPropertyString("stampType"));
+    }
+
+    protected String getSignVar() {
+        return getPropertyString("signVar");
     }
 
     protected String getPdfFileName(FormData formData) throws DigitalCertificateException {
@@ -219,7 +224,22 @@ public class PdfViewerElement extends Element implements FormBuilderPaletteEleme
                 return null;
             }
 
-            if (isSignature() || isQrCode()) {
+            boolean isApprove = true;
+            String signVar = getSignVar();
+            if(!signVar.isEmpty()){
+                String approvalValue = "";
+                Form form = FormUtil.findRootForm(this);
+                Element approvalElement = FormUtil.findElement(signVar, form, formData);
+                if (approvalElement != null) {
+                    // Pass the actual Element object instead of a String ID
+                    approvalValue = FormUtil.getElementPropertyValue(approvalElement, formData);
+                }
+                if (!"approve".equalsIgnoreCase(approvalValue)) {
+                    isApprove = false;
+                }
+            }
+
+            if ((isSignature() && isApprove) || isQrCode()) {
                 try {
                     final String stampPositions = FormUtil.getElementPropertyValue(this, formData);
                     final int page = getPagePosition(stampPositions);
