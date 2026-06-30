@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Additional Setup",
+    "properties": [
+      {
+        "name": "maxSize",
+        "label": "Maximum File Size",
+        "type" : "textfield",
+        "regex_validation" : "^[0-9]+$"
+      },
+      {
+        "name" : "fileType",
+        "label" : "pdf",
+        "type" : "hidden"
+      }
+    ]
+  }
+]
